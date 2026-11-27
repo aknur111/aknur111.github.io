@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Акнур Салемкан — Backend и ML Developer из Астаны. Python, Go, Java, LLM-агенты, computer vision.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Акнур Салемкан — Backend &amp; ML Developer">
+<meta property="og:description" content="Backend на Python, Go и Java, LLM-агенты, computer vision. Опыт с 2024 года, Астана.">
+<meta property="og:image" content="img/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23FFC63D%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 font-family=%22system-ui,sans-serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%231B1033%22%3EA%3C/text%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{color-scheme:light dark}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Акнур Салемкан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+
+<style>
+/* Layout: цветные полосы во всю ширину + «наклейки»: толстый контур, смещённая тень, лёгкий наклон. */
+:root{
+  --bg:#FFF2E0;
+  --surface:#FFFFFF;
+  --ink:#1B1033;
+  --muted:#6B5C86;
+  --line:#1B1033;
+
+  --pink:#FF3D7F;
+  --blue:#2F6BFF;
+  --yellow:#FFC63D;
+  --mint:#00C2A3;
+  --lilac:#9B6BFF;
+
+  --on-pink:#FFFFFF;
+  --on-blue:#FFFFFF;
+  --on-yellow:#1B1033;
+  --on-mint:#1B1033;
+  --on-lilac:#FFFFFF;
+
+  --shadow:5px 5px 0 var(--line);
+  --shadow-lg:9px 9px 0 var(--line);
+
+  --font-display:"Rubik","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Nunito","Helvetica Neue",Arial,sans-serif;
+  --font-hand:"Caveat","Bradley Hand",cursive;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  --maxw:1020px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191030;
+    --surface:#241845;
+    --ink:#FFF2E0;
+    --muted:#BBA8DD;
+    --line:#FFF2E0;
+    --pink:#FF5C92;
+    --blue:#6B95FF;
+    --yellow:#FFD166;
+    --mint:#2BE0C1;
+    --lilac:#B98BFF;
+    --on-pink:#1B1033;
+    --on-blue:#1B1033;
+    --on-yellow:#1B1033;
+    --on-mint:#1B1033;
+    --on-lilac:#1B1033;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191030;
+  --surface:#241845;
+  --ink:#FFF2E0;
+  --muted:#BBA8DD;
+  --line:#FFF2E0;
+  --pink:#FF5C92;
+  --blue:#6B95FF;
+  --yellow:#FFD166;
+  --mint:#2BE0C1;
+  --lilac:#B98BFF;
+  --on-pink:#1B1033;
+  --on-blue:#1B1033;
+  --on-yellow:#1B1033;
+  --on-mint:#1B1033;
+  --on-lilac:#1B1033;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  overflow-x:hidden;
+  background-color:var(--bg);
+  background-image:radial-gradient(color-mix(in srgb,var(--line) 16%,transparent) 1.1px,transparent 1.1px);
+  background-size:26px 26px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--font-display);font-weight:900;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+button{font:inherit}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ——— Фон: нейросеть и код ——— */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx .net{position:absolute;right:-7%;top:8%;width:min(600px,80vw);height:auto;opacity:.55}
+.bgfx .net2{position:absolute;left:-10%;bottom:4%;width:min(420px,62vw);height:auto;opacity:.4;transform:scaleX(-1)}
+.net line{stroke:var(--blue);stroke-width:1.1;opacity:.22}
+.net circle{fill:var(--pink);opacity:.28}
+.net circle.b{fill:var(--mint)}
+.net circle.c{fill:var(--yellow)}
+.tok{
+  position:absolute;font-family:var(--font-mono);font-weight:700;
+  color:var(--line);opacity:.09;white-space:nowrap;
+  -webkit-user-select:none;user-select:none;
+}
+@media (prefers-reduced-motion: no-preference){
+  .tok{animation:drift 16s ease-in-out infinite alternate}
+}
+@keyframes drift{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+
+.wrap,.band,footer{position:relative;z-index:1}
+
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.band{width:100%;border-block:3px solid var(--line)}
+section{padding-block:56px}
+
+/* ——— Наклейки ——— */
+.sticker{
+  display:inline-block;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.82rem;
+  padding:7px 14px;
+  border:2.5px solid var(--line);
+  border-radius:999px;
+  box-shadow:3px 3px 0 var(--line);
+  background:var(--surface);
+}
+.sticker.pink{background:var(--pink);color:var(--on-pink)}
+.sticker.blue{background:var(--blue);color:var(--on-blue)}
+.sticker.yellow{background:var(--yellow);color:var(--on-yellow)}
+.sticker.mint{background:var(--mint);color:var(--on-mint)}
+.sticker.lilac{background:var(--lilac);color:var(--on-lilac)}
+
+.hand{font-family:var(--font-hand);font-size:1.45rem;line-height:1.15;color:var(--muted)}
+
+.sec-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.6rem,5vw,2.4rem)}
+.sec-head .mark{
+  width:36px;height:36px;flex:none;border:3px solid var(--line);border-radius:12px;
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:.9rem;
+  box-shadow:3px 3px 0 var(--line);
+}
+
+/* ——— Код, терминал, роуты ——— */
+.route{
+  font-family:var(--font-mono);font-weight:700;font-size:.72rem;white-space:nowrap;
+  border:2px solid var(--line);border-radius:999px;padding:3px 11px;
+  background:color-mix(in srgb,var(--mint) 32%,var(--surface));color:var(--ink);
+}
+.side{display:grid;gap:18px;min-width:0}
+.term{
+  border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  background:#130C24;color:#EDE6FF;overflow:hidden;
+  font-family:var(--font-mono);font-size:.82rem;line-height:1.7;
+}
+.term-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:3px solid var(--line);background:#20153F}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar b{margin-left:6px;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:#C2B2EE}
+.term pre{margin:0;padding:13px 14px 15px;overflow-x:auto;white-space:pre}
+.c-key{color:#7FD7FF}.c-str{color:#FFD166}.c-num{color:#8CF5C8}.c-com{color:#A38FD6}
+.cursor{display:inline-block;width:.6em;height:1em;vertical-align:-.15em;background:#8CF5C8;animation:blink 1.05s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.snippet{
+  font-family:var(--font-mono);font-size:.73rem;line-height:1.65;margin:0;
+  border:2px dashed var(--line);border-radius:10px;padding:8px 10px;
+  color:var(--muted);overflow-x:auto;white-space:pre;
+  background:color-mix(in srgb,var(--line) 7%,transparent);
+}
+.hash{font-family:var(--font-mono);font-size:.76rem;font-weight:700;color:var(--muted);margin-right:7px}
+.bbox{position:absolute;border:2.5px solid var(--mint);border-radius:3px;pointer-events:none}
+.bbox b{
+  position:absolute;top:-2px;left:-2.5px;transform:translateY(-100%);
+  background:var(--mint);color:var(--on-mint);
+  font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:0;
+  padding:1px 5px;border-radius:4px 4px 0 0;white-space:nowrap;text-transform:none;
+}
+.bbox.alt{border-color:var(--pink)}
+.bbox.alt b{background:var(--pink);color:var(--on-pink)}
+
+/* ——— Hero ——— */
+.hero{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;
+  padding-block:52px 60px;
+}
+.hero h1{font-size:clamp(2.6rem,9vw,4.9rem);line-height:.92;margin-block:16px 18px}
+.hero h1 .hl{
+  background:var(--yellow);color:var(--on-yellow);
+  padding:0 .12em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  display:inline-block;transform:rotate(-1.2deg);
+}
+.hero .lede{font-size:1.07rem;max-width:42ch;color:var(--muted);font-weight:600}
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-side{display:grid;gap:12px;justify-items:center}
+
+/* ——— Полароид ——— */
+.polaroid{
+  margin:0;background:var(--surface);border:3px solid var(--line);
+  box-shadow:var(--shadow-lg);padding:12px 12px 14px;border-radius:4px;width:100%;max-width:300px;
+  transform:rotate(-2deg);
+}
+.polaroid:nth-of-type(even){transform:rotate(1.8deg)}
+.polaroid figcaption{font-family:var(--font-hand);font-size:1.25rem;text-align:center;padding-top:8px;color:var(--muted)}
+.slot{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 14%,transparent) 10px 12px),
+    color-mix(in srgb,var(--yellow) 22%,var(--surface));
+  border:2px dashed var(--line);color:var(--ink);text-align:center;padding:10px;overflow:hidden;max-width:100%;
+}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot b{font-family:var(--font-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.slot span{font-size:.8rem;color:var(--muted);font-weight:600}
+.shot{
+  display:block;width:100%;height:auto;object-fit:cover;
+  border:2px solid var(--line);border-radius:3px;background:color-mix(in srgb,var(--line) 10%,transparent);
+}
+.shot.r45{object-position:center 26%}
+.r45{aspect-ratio:4/5}
+.r11{aspect-ratio:1/1}
+.r1610{aspect-ratio:16/10}
+
+/* ——— Бегущая строка ——— */
+.ticker{background:var(--pink);color:var(--on-pink);overflow:hidden;padding-block:13px}
+.ticker-row{display:flex;width:max-content;animation:slide 26s linear infinite}
+.ticker-row span{
+  font-family:var(--font-display);font-weight:900;font-size:1.05rem;
+  padding:0 18px;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em;
+}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ——— Факты ——— */
+.facts{
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:20px 22px;
+}
+.facts p{flex:1 1 260px;min-width:0;font-weight:700;font-size:1.05rem}
+.btn{
+  border:3px solid var(--line);border-radius:999px;background:var(--mint);color:var(--on-mint);
+  font-family:var(--font-display);font-weight:700;font-size:.9rem;padding:9px 18px;cursor:pointer;
+  box-shadow:3px 3px 0 var(--line);transition:transform .12s ease,box-shadow .12s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+a.btn{display:inline-block;text-decoration:none}
+a.sticker{text-decoration:none;color:inherit}
+a.sticker:hover{transform:translate(-1px,-1px)}
+
+/* ——— О себе ——— */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.92fr);gap:30px;align-items:start}
+.prose{display:grid;gap:15px;font-size:1.02rem}
+.prose strong{font-weight:700;background:color-mix(in srgb,var(--mint) 45%,transparent);padding:0 3px;border-radius:4px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:12px;max-width:540px}
+.logo{
+  height:76px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px 13px;
+  background:#FFFFFF;border:3px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line);
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+.logo:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:5px 5px 0 var(--line)}
+.logo img{max-width:100%;max-height:46px;width:auto;height:auto;display:block}
+.logo.full{padding:0}
+.logo.full img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.logos-note{margin-top:-2px}
+.learning{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+
+/* ——— Стек ——— */
+.chips{display:flex;flex-wrap:wrap;gap:11px}
+.chip{
+  border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface);
+  padding:13px 16px;min-width:0;flex:1 1 220px;
+}
+.chip h3{font-family:var(--font-display);font-size:1rem;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.chip p{font-size:.85rem;color:var(--muted);margin-top:5px;font-weight:600}
+.chip:nth-child(5n+1){background:color-mix(in srgb,var(--yellow) 30%,var(--surface));transform:rotate(-.8deg)}
+.chip:nth-child(5n+2){background:color-mix(in srgb,var(--mint) 26%,var(--surface));transform:rotate(.7deg)}
+.chip:nth-child(5n+3){background:color-mix(in srgb,var(--blue) 18%,var(--surface));transform:rotate(-.5deg)}
+.chip:nth-child(5n+4){background:color-mix(in srgb,var(--pink) 18%,var(--surface));transform:rotate(1deg)}
+.chip:nth-child(5n+5){background:color-mix(in srgb,var(--lilac) 20%,var(--surface));transform:rotate(-1deg)}
+.meter{display:flex;gap:4px;flex:none}
+.meter i{width:9px;height:9px;border-radius:50%;border:2px solid var(--line);display:block}
+.meter i.on{background:var(--line)}
+
+/* ——— Опыт ——— */
+.track{display:grid;gap:18px}
+.job{
+  background:var(--surface);border:3px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  padding:18px 20px;position:relative;overflow:hidden;
+}
+.job::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:var(--blue)}
+.job:nth-child(4n+2)::before{background:var(--pink)}
+.job:nth-child(4n+3)::before{background:var(--yellow)}
+.job:nth-child(4n+4)::before{background:var(--mint)}
+.job>*{margin-left:8px}
+.job-top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.job h3{font-family:var(--font-display);font-size:1.12rem;font-weight:900}
+.job .when{font-weight:700;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.job .what{font-weight:700;font-size:.9rem;margin-top:2px}
+.job ul{margin:10px 0 0;padding-left:20px;display:grid;gap:5px;font-size:.95rem;color:var(--muted);font-weight:600}
+.job .now{font-size:.72rem;padding:3px 10px;box-shadow:2px 2px 0 var(--line);margin-left:0}
+
+/* ——— Проекты ——— */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:22px}
+.project{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:11px;min-width:0;
+  background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 16px 16px;transition:transform .14s ease,box-shadow .14s ease;
+}
+.project::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:var(--pink)}
+.project:nth-child(6n+2)::before{background:var(--blue)}
+.project:nth-child(6n+3)::before{background:var(--mint)}
+.project:nth-child(6n+4)::before{background:var(--yellow)}
+.project:nth-child(6n+5)::before{background:var(--lilac)}
+.project:nth-child(6n)::before{background:var(--blue)}
+.project:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:var(--shadow-lg)}
+.project h3{font-family:var(--font-display);font-size:1.08rem}
+.project .kind{font-family:var(--font-display);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.project p{font-size:.92rem;color:var(--muted);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tags b{font-family:var(--font-display);font-weight:700;font-size:.72rem;border:2px solid var(--line);border-radius:999px;padding:3px 9px}
+
+/* ——— Образование ——— */
+.edu{display:grid;gap:14px}
+.edu-row{
+  display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;
+  border:3px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface);
+}
+.edu-row:nth-child(2){background:color-mix(in srgb,var(--lilac) 18%,var(--surface))}
+.edu-row:nth-child(4){background:color-mix(in srgb,var(--yellow) 26%,var(--surface))}
+.edu-row b{font-family:var(--font-display);font-weight:700}
+.edu-row small{display:block;color:var(--muted);font-size:.9rem;font-weight:600}
+.edu-row .when{font-weight:700;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+
+/* ——— Галерея ——— */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:22px;justify-items:center}
+.gallery .polaroid{max-width:260px}
+.gallery .polaroid:nth-child(1){transform:rotate(-2.2deg)}
+.gallery .polaroid:nth-child(2){transform:rotate(1.4deg)}
+.gallery .polaroid:nth-child(3){transform:rotate(-1deg)}
+.gallery .polaroid:nth-child(4){transform:rotate(2deg)}
+.gallery figcaption{font-size:1.1rem}
+.row-note{margin:30px 0 18px;text-align:center}
+.gallery.small{margin-top:26px}
+.polaroid.nocap{padding:11px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.teach{display:grid;grid-template-columns:minmax(210px,.46fr) minmax(0,1fr);gap:22px;align-items:start}
+.teach-stats{display:grid;gap:14px}
+.stat{
+  display:flex;align-items:baseline;gap:12px;min-width:0;
+  background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:18px 20px;
+}
+.stat:nth-child(1){background:color-mix(in srgb,var(--yellow) 34%,var(--surface));transform:rotate(-.8deg)}
+.stat:nth-child(2){background:color-mix(in srgb,var(--mint) 28%,var(--surface));transform:rotate(.7deg)}
+.stat b{font-family:var(--font-display);font-weight:900;font-size:2.5rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-weight:700;color:var(--muted);font-size:.95rem}
+.teach-text{display:grid;gap:14px;font-size:1.02rem;font-weight:600;max-width:62ch}
+.teach-text .hand{font-size:1.3rem}
+.skillcard{
+  position:relative;overflow:hidden;min-width:0;
+  background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  padding:24px 18px 20px;
+}
+.skillcard::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:var(--mint)}
+.skillcard.soft::before{background:var(--pink)}
+.skillcard h3{font-family:var(--font-display);font-size:1.2rem}
+.skillcard .sub{font-family:var(--font-mono);font-size:.71rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.skillcard ul{list-style:none;margin:15px 0 0;padding:0;display:grid;gap:10px;font-size:.96rem;font-weight:600}
+.skillcard li{display:flex;gap:10px;align-items:flex-start}
+.skillcard li::before{content:"▸";color:var(--mint);font-weight:900;flex:none;line-height:1.5}
+.skillcard.soft li::before{content:"✦";color:var(--pink)}
+.gallery.small{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}
+.gallery.small .polaroid{max-width:205px;padding:9px 9px 11px}
+.gallery.small figcaption{font-size:1rem}
+.gallery.small .polaroid:nth-child(5){transform:rotate(-1.6deg)}
+
+/* ——— Контакты ——— */
+.contact-band{background:var(--blue);color:var(--on-blue)}
+.contact-band .sec-head .mark{background:var(--surface);color:var(--ink)}
+.contact-band .hand{color:var(--on-blue);opacity:.9}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
+.card{background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;min-width:0}
+.card .k{font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .v{margin-top:6px;font-size:1.02rem;font-weight:700;word-break:break-word}
+.card .btn{margin-top:12px;background:var(--yellow);color:var(--on-yellow);font-size:.82rem;padding:7px 15px}
+.card .btn[disabled]{opacity:.5;cursor:default;transform:none;box-shadow:3px 3px 0 var(--line)}
+
+footer{padding-block:30px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-block:38px 44px}
+  .hero-side{justify-items:start}
+  .about{grid-template-columns:1fr}
+  .teach{grid-template-columns:1fr}
+  .teach-stats{grid-template-columns:1fr 1fr}
+  .edu-row{grid-template-columns:1fr}
+  .edu-row .when{text-align:left}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+  .ticker-row{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true">
+  <svg class="net" viewBox="0 0 300 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="45" y1="60" x2="150" y2="35"/><line x1="45" y1="60" x2="150" y2="90"/><line x1="45" y1="60" x2="150" y2="145"/>
+    <line x1="45" y1="115" x2="150" y2="35"/><line x1="45" y1="115" x2="150" y2="90"/><line x1="45" y1="115" x2="150" y2="145"/><line x1="45" y1="115" x2="150" y2="200"/>
+    <line x1="45" y1="170" x2="150" y2="90"/><line x1="45" y1="170" x2="150" y2="145"/><line x1="45" y1="170" x2="150" y2="200"/><line x1="45" y1="170" x2="150" y2="255"/>
+    <line x1="45" y1="225" x2="150" y2="145"/><line x1="45" y1="225" x2="150" y2="200"/><line x1="45" y1="225" x2="150" y2="255"/>
+    <line x1="150" y1="35" x2="255" y2="90"/><line x1="150" y1="35" x2="255" y2="145"/>
+    <line x1="150" y1="90" x2="255" y2="90"/><line x1="150" y1="90" x2="255" y2="145"/>
+    <line x1="150" y1="145" x2="255" y2="90"/><line x1="150" y1="145" x2="255" y2="145"/><line x1="150" y1="145" x2="255" y2="200"/>
+    <line x1="150" y1="200" x2="255" y2="145"/><line x1="150" y1="200" x2="255" y2="200"/>
+    <line x1="150" y1="255" x2="255" y2="145"/><line x1="150" y1="255" x2="255" y2="200"/>
+    <circle cx="45" cy="60" r="7"/><circle cx="45" cy="115" r="7"/><circle cx="45" cy="170" r="7"/><circle cx="45" cy="225" r="7"/>
+    <circle class="b" cx="150" cy="35" r="8"/><circle class="b" cx="150" cy="90" r="8"/><circle class="b" cx="150" cy="145" r="8"/><circle class="b" cx="150" cy="200" r="8"/><circle class="b" cx="150" cy="255" r="8"/>
+    <circle class="c" cx="255" cy="90" r="7"/><circle class="c" cx="255" cy="145" r="7"/><circle class="c" cx="255" cy="200" r="7"/>
+  </svg>
+
+  <svg class="net2" viewBox="0 0 300 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="45" y1="60" x2="150" y2="90"/><line x1="45" y1="115" x2="150" y2="90"/><line x1="45" y1="115" x2="150" y2="200"/>
+    <line x1="45" y1="225" x2="150" y2="200"/><line x1="150" y1="90" x2="255" y2="145"/><line x1="150" y1="200" x2="255" y2="145"/>
+    <circle cx="45" cy="60" r="7"/><circle cx="45" cy="115" r="7"/><circle cx="45" cy="225" r="7"/>
+    <circle class="b" cx="150" cy="90" r="8"/><circle class="b" cx="150" cy="200" r="8"/>
+    <circle class="c" cx="255" cy="145" r="7"/>
+  </svg>
+
+  <span class="tok" style="left:4%;top:12%;font-size:1.1rem;animation-delay:-1s">import torch</span>
+  <span class="tok" style="left:62%;top:6%;font-size:.95rem;animation-delay:-4s">def predict(x):</span>
+  <span class="tok" style="left:10%;top:38%;font-size:1.6rem;animation-delay:-7s">σ(Wx + b)</span>
+  <span class="tok" style="left:74%;top:34%;font-size:1.05rem;animation-delay:-2s">np.argmax(p)</span>
+  <span class="tok" style="left:3%;top:63%;font-size:.95rem;animation-delay:-9s">async def main():</span>
+  <span class="tok" style="left:48%;top:58%;font-size:1.35rem;animation-delay:-5s">∇L / ∇w</span>
+  <span class="tok" style="left:80%;top:72%;font-size:1.1rem;animation-delay:-11s">model.fit()</span>
+  <span class="tok" style="left:22%;top:84%;font-size:1rem;animation-delay:-3s">accuracy = 0.94</span>
+  <span class="tok" style="left:57%;top:90%;font-size:1.25rem;animation-delay:-8s">{ "tokens": [...] }</span>
+  <span class="tok" style="left:36%;top:22%;font-size:.9rem;animation-delay:-6s">pip install fastapi</span>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="sticker mint">Астана · открыта к работе</span>
+      <h1>Акнур<br><span class="hl">Салемкан</span></h1>
+      <p class="lede">Пишу backend на Python, Go и Java — и приделываю к нему мозги: LLM-агентов, RAG и компьютерное зрение.</p>
+      <div class="hero-chips">
+        <span class="sticker yellow">Python</span>
+        <span class="sticker blue">Golang</span>
+        <span class="sticker pink">Java</span>
+        <span class="sticker lilac">LLM &amp; CV</span>
+        <span class="sticker">2+ года в разработке</span>
+        <span class="sticker">7 команд с 2024</span>
+        <span class="sticker">5-й год преподаю · 30+ учеников</span>
+        <span class="sticker mint" style="font-family:var(--font-mono);font-size:.76rem">200 OK</span>
+        <a class="sticker lilac" href="https://github.com/aknur111" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:.76rem">github.com/aknur111</a>
+        <a class="sticker blue" href="https://t.me/ssaknur" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:.76rem">@ssaknur</a>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <figure class="polaroid">
+        <img class="shot r45" src="img/portrait.jpg" alt="Акнур Салемкан">
+        <figcaption>это я 👋</figcaption>
+      </figure>
+      <p class="hand">backend днём, ML вечером</p>
+    </div>
+  </header>
+</div>
+
+<div class="band ticker" aria-hidden="true">
+  <div class="ticker-row">
+    <span>FastAPI</span><span>✦</span><span>LangGraph</span><span>✦</span><span>YOLO</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Gin</span><span>✦</span><span>Spring Boot</span><span>✦</span><span>Docker</span><span>✦</span><span>OpenAI API</span><span>✦</span><span>RAG</span><span>✦</span><span>Git</span><span>✦</span>
+    <span>FastAPI</span><span>✦</span><span>LangGraph</span><span>✦</span><span>YOLO</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Gin</span><span>✦</span><span>Spring Boot</span><span>✦</span><span>Docker</span><span>✦</span><span>OpenAI API</span><span>✦</span><span>RAG</span><span>✦</span><span>Git</span><span>✦</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="about">
+    <div class="sec-head"><span class="mark">01</span><h2>Привет, я Акнур</h2><code class="route">GET /about</code></div>
+    <div class="about">
+      <div class="prose">
+        <p>Учусь на Software Engineering в Astana IT University, в разработке с лета 2024 года — <strong>больше двух лет</strong> в командах, которые делают продукты для настоящих пользователей: AI-платформу <strong>AIFORBI</strong> для BI Group, задачи для <strong>inDrive</strong>, медицинскую систему на микросервисах, сервис психологической помощи и wellness-платформу для женщин.</p>
+        <p>Больше всего люблю стык backend и ML. Когда модель не остаётся в ноутбуке, а живёт в сервисе: есть API, база, очередь, логи и предсказуемое поведение под нагрузкой — вот это кайф. В AI работаю с OpenAI API, LangChain и LangGraph, собираю LLM-агентов и RAG; в computer vision дообучала YOLO и строила пайплайн классификации.</p>
+        <p>Помимо стека умею главное: разбираться в чужом коде, ловить баги, читать документацию вместо угадывания и доводить задачу до конца. Чего не знаю — изучаю по ходу и честно про это говорю. Сейчас хочу глубже освоить AI-assisted development и делать продуктовые фичи целиком, а не кусочками.</p>
+        <div class="logos">
+          <span class="logo full"><img src="img/logo/bigroup.png" alt="BI Group"></span>
+          <span class="logo"><img src="img/logo/indrive.png" alt="inDrive"></span>
+          <span class="logo full"><img src="img/logo/freedom.png" alt="Freedom Broker"></span>
+          <span class="logo"><img src="img/logo/samruk.png" alt="Samruk-Qazyna"></span>
+          <span class="logo"><img src="img/logo/qazcloud.png" alt="QazCloud"></span>
+          <span class="logo"><img src="img/logo/cushpen.png" alt="Cushpen Group"></span>
+          <span class="logo full"><img src="img/logo/tomorrow.png" alt="Tomorrow School"></span>
+        </div>
+        <p class="hand logos-note">компании и продукты, с которыми я работала</p>
+      </div>
+      <div class="side">
+        <div class="term">
+          <div class="term-bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><b>aknur@astana — zsh</b></div>
+          <pre><span class="c-com">$</span> whoami
+aknur · backend &amp; ml dev
+
+<span class="c-com">$</span> cat stack.json
+{
+  <span class="c-key">"python"</span>: [<span class="c-str">"FastAPI"</span>, <span class="c-str">"SQLAlchemy"</span>],
+  <span class="c-key">"go"</span>: [<span class="c-str">"Gin"</span>, <span class="c-str">"GORM"</span>],
+  <span class="c-key">"java"</span>: [<span class="c-str">"Spring Boot"</span>],
+  <span class="c-key">"ai"</span>: [<span class="c-str">"LangGraph"</span>, <span class="c-str">"YOLO"</span>, <span class="c-str">"RAG"</span>]
+}
+
+<span class="c-com">$</span> curl /status
+{ <span class="c-key">"code"</span>: <span class="c-num">200</span>, <span class="c-key">"open_to_offers"</span>: <span class="c-num">true</span> }<span class="cursor"></span></pre>
+        </div>
+        <div class="facts">
+          <p id="fact">Пятый год преподаю: начинала со школьных предметов, сейчас учу программированию. Через меня прошло больше 30 учеников.</p>
+          <button class="btn" id="moreFact" type="button">ещё факт →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head"><span class="mark">02</span><h2>Что в руках</h2><code class="route">GET /stack</code><span class="hand">точки — моя честная самооценка</span></div>
+    <div class="chips">
+      <div class="chip"><h3>Python <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></h3><p>FastAPI, Pydantic, REST API, SQLAlchemy, Alembic, Pandas, асинхронные обработчики, фоновые задачи</p></div>
+      <div class="chip"><h3>LLM и агенты <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>LangGraph, LangChain, OpenAI API, RAG, мульти-тул воркфлоу, работа с промптами, интеграция LLM в backend</p></div>
+      <div class="chip"><h3>Computer Vision <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>YOLO, дообучение на своём датасете, детекция и классификация, разметка, метрики mAP</p></div>
+      <div class="chip"><h3>ML и данные <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>Scikit-learn, Pandas, feature engineering, бэктестинг, инференс моделей в проде</p></div>
+      <div class="chip"><h3>Golang <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>Gin, GORM, REST, чистая архитектура, слои и разделение ответственности, логирование</p></div>
+      <div class="chip"><h3>Java <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>Spring Boot, микросервисы, Maven/Gradle, Hibernate/JPA, Flyway, JUnit, Mockito</p></div>
+      <div class="chip"><h3>Базы данных <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>PostgreSQL, MongoDB, проектирование схем, миграции через Alembic и Flyway, запросы и индексы</p></div>
+      <div class="chip"><h3>Архитектура <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>REST, микросервисы, перевод монолита на сервисы, интеграции между системами, чистая архитектура</p></div>
+      <div class="chip"><h3>DevOps <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>Docker, Kubernetes, Ansible, Terraform, CI/CD, контейнеризация и деплой</p></div>
+      <div class="chip"><h3>Мониторинг <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>Prometheus, Grafana, метрики и дашборды сервисов, логирование</p></div>
+      <div class="chip"><h3>Тестирование <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h3><p>Unit-тесты, JUnit, Mockito, ручная проверка API, отладка чужого кода</p></div>
+      <div class="chip"><h3>Swagger &amp; Postman <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></h3><p>Документация API, коллекции запросов, проверка контрактов</p></div>
+      <div class="chip"><h3>Git &amp; GitHub <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></h3><p>Ветки, pull requests, код-ревью, работа в команде над общим репозиторием</p></div>
+      <div class="chip"><h3>Frontend <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></h3><p>Вёрстка интерфейсов и связка с backend API — делала фронт-часть продукта</p></div>
+      <div class="chip"><h3>AI-assisted development <span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></h3><p>Claude Code и AI-инструменты в ежедневной разработке: генерация, рефакторинг, разбор чужого кода</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="mark">03</span><h2>Где работала</h2><code class="route">git log --oneline</code></div>
+    <div class="track">
+
+      <article class="job">
+        <span class="sticker mint now">сейчас</span>
+        <div class="job-top"><h3><span class="hash">7f3a2c1</span>VitalAi Ltd</h3><span class="when">ноя 2025 — ноя 2026</span></div>
+        <p class="what">ML Developer · Астана</p>
+        <ul>
+          <li>AI-приложение персонального wellness для женщин.</li>
+          <li>ML-пайплайны персонализации: ассессмент, рекомендации, планирование.</li>
+          <li>Backend API и интеграция AI-сервисов: Python, FastAPI, PostgreSQL, Docker.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top"><h3><span class="hash">b91d4e0</span>YBR Holding</h3><span class="when">мар 2026 — ноя 2026</span></div>
+        <p class="what">Software Engineer · Астана</p>
+        <ul>
+          <li>Цифровой продукт для BI Group — с нуля.</li>
+          <li>Backend, frontend и AI/ML-функциональность.</li>
+          <li>Проектирование API и интеграций между системами.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top"><h3><span class="hash">4c08af3</span>Cushpen Group</h3><span class="when">янв 2026 — мар 2026</span></div>
+        <p class="what">Java Backend Intern · Астана</p>
+        <ul>
+          <li>Перевод госпитальной системы с монолита на микросервисы.</li>
+          <li>Java-микросервисы и unit-тесты.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top"><h3><span class="hash">e27b5d9</span>QazCloud LLP</h3><span class="when">май 2025 — окт 2025</span></div>
+        <p class="what">Python &amp; ML Backend Intern · Астана</p>
+        <ul>
+          <li>REST API на FastAPI и PostgreSQL.</li>
+          <li>Интеграция ML-моделей в backend для инференса.</li>
+          <li>Модели данных на SQLAlchemy и Alembic.</li>
+          <li>Аутентификация и фоновые задачи.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top"><h3><span class="hash">1a6f8c2</span>EPAM Systems</h3><span class="when">мар 2025 — июл 2026</span></div>
+        <p class="what">Python Intern</p>
+        <ul><li>Backend-задачи на Python и внутренние инструменты.</li></ul>
+      </article>
+
+      <article class="job">
+        <span class="sticker yellow now">сейчас</span>
+        <div class="job-top"><h3><span class="hash">9d3e70b</span>Astana Hub — Tomorrow School</h3><span class="when">мар 2025 — наст. время</span></div>
+        <p class="what">Golang Developer Trainee · Астана</p>
+        <ul>
+          <li>REST API на Go: Gin и GORM.</li>
+          <li>Чистая архитектура и разделение слоёв.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-top"><h3><span class="hash">5b2c4af</span>Стартап-стажировка</h3><span class="when">июл 2024 — сен 2024</span></div>
+        <p class="what">Golang Developer Intern · Астана</p>
+        <ul>
+          <li>REST API на Go: Gin и GORM.</li>
+          <li>Бизнес-логика и логирование.</li>
+          <li>Код-ревью и тестирование.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="mark">04</span><h2>Проекты</h2><code class="route">GET /projects</code></div>
+    <div class="projects">
+
+      <article class="project">
+        <p class="kind">Продукт для BI Group · 2026</p>
+        <h3>AIFORBI</h3>
+        <p>AI-платформа для BI Group: сервисы на Python и FastAPI, интеграции с внутренними системами компании и LLM-функциональность поверх их данных.</p>
+        <pre class="snippet">@app.post("/assistant/ask")
+async def ask(q: Query): ...</pre>
+        <div class="tags"><b>Python</b><b>FastAPI</b><b>OpenAI API</b><b>PostgreSQL</b></div>
+      </article>
+
+      <article class="project">
+        <p class="kind">AI-продукт · ментальное здоровье</p>
+        <h3>Сервис психологической помощи</h3>
+        <p>Приложение психологической поддержки: диалог с LLM, оценка состояния по ответам пользователя и подбор упражнений и рекомендаций.</p>
+        <pre class="snippet">state = assess(answers)
+plan = recommend(state)</pre>
+        <div class="tags"><b>LangGraph</b><b>OpenAI API</b><b>FastAPI</b></div>
+      </article>
+
+      <article class="project">
+        <p class="kind">Медтех · микросервисы</p>
+        <h3>Медицинское приложение</h3>
+        <p>Госпитальная система: перевод монолита на микросервисы, сервисы на Java и Spring Boot, unit-тесты и аккуратные контракты между сервисами.</p>
+        <pre class="snippet">@RestController
+class PatientController { }</pre>
+        <div class="tags"><b>Java</b><b>Spring Boot</b><b>Microservices</b><b>JUnit</b></div>
+      </article>
+
+      <article class="project">
+        <p class="kind">AI-продукт · wellness</p>
+        <h3>Wellness-платформа для женщин</h3>
+        <p>Персональное здоровье на AI: ассессмент, рекомендации и планирование. ML-пайплайны персонализации и backend на FastAPI с PostgreSQL.</p>
+        <pre class="snippet">profile = assess(user)
+plan = planner.build(profile)</pre>
+        <div class="tags"><b>Python</b><b>FastAPI</b><b>ML</b><b>Docker</b></div>
+      </article>
+
+      <article class="project">
+        <p class="kind">Computer Vision · май — окт 2025</p>
+        <h3>Детекция чистоты авто</h3>
+        <p>Дообучила YOLO на детекцию машин, собрала пайплайн «чистая / грязная» и мерила качество по mAP.</p>
+        <pre class="snippet">model = YOLO("best.pt")
+boxes = model(img)[0].boxes</pre>
+        <div class="tags"><b>YOLO</b><b>Python</b><b>mAP</b></div>
+      </article>
+
+      <article class="project">
+        <p class="kind">LLM-агент · май — окт 2025</p>
+        <h3>AI-ассистент для e-commerce</h3>
+        <p>Агент на LangGraph и OpenAI API: мульти-тул воркфлоу для поиска товаров и проверки наличия.</p>
+        <pre class="snippet">graph.add_node("search", product_tool)
+graph.add_edge("search", "answer")</pre>
+        <div class="tags"><b>LangGraph</b><b>OpenAI API</b><b>FastAPI</b></div>
+      </article>
+
+      <article class="project">
+        <p class="kind">Financial ML · янв 2026 — сейчас</p>
+        <h3>Сигналы фондового рынка</h3>
+        <p>ML-модель для решения buy / hold: feature engineering и бэктестинг. Проект ещё в работе.</p>
+        <pre class="snippet">df["signal"] = clf.predict(X)
+backtest(df)  # buy / hold</pre>
+        <div class="tags"><b>Scikit-learn</b><b>Pandas</b><b>Backtesting</b></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="mark">05</span><h2>Учёба</h2><code class="route">GET /education</code></div>
+    <div class="edu">
+      <div class="edu-row">
+        <div><b>Astana IT University</b><small>Бакалавриат, Software Engineering</small></div>
+        <div class="when">сен 2024 — июн 2027</div>
+      </div>
+      <div class="edu-row">
+        <div><b>Knew IT</b><small>Курс Golang: REST API на Go и PostgreSQL</small></div>
+        <div class="when">авг 2024 — янв 2025</div>
+      </div>
+      <div class="edu-row">
+        <div><b>Назарбаев Интеллектуальная школа</b><small>Аттестат, средний балл 5.0 / 5.0</small></div>
+        <div class="when">сен 2018 — июн 2024</div>
+      </div>
+      <div class="edu-row">
+        <div><b>Языки</b><small>Казахский и русский — родные · английский — professional working proficiency</small></div>
+        <div class="when">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="sec-head"><span class="mark">06</span><h2>Фотки</h2><code class="route">GET /photos</code><span class="hand">хакатоны, демо-дни, команда</span></div>
+    <div class="gallery">
+      <figure class="polaroid"><img class="shot r45" src="img/g1.jpg" alt="Акнур на стенде Astana Hub — Tomorrow School"><figcaption>Astana Hub · Tomorrow School</figcaption></figure>
+      <figure class="polaroid"><img class="shot r45" src="img/g2.jpg" alt="Акнур на Women's Hack Day 2025"><figcaption>Women’s Hack Day 2025</figcaption></figure>
+      <figure class="polaroid"><img class="shot r45" src="img/g3.jpg" alt="Акнур на сцене мероприятия Freedom AI"><figcaption>Freedom AI</figcaption></figure>
+      <figure class="polaroid"><img class="shot r45" src="img/g4.jpg" alt="Бейдж участника хакатона"><figcaption>хакатон · participant</figcaption></figure>
+    </div>
+
+    <div class="gallery small">
+      <figure class="polaroid nocap"><img class="shot r45" src="img/l1.jpg" alt="Акнур на фоне закатной Астаны"></figure>
+      <figure class="polaroid nocap"><img class="shot r45" src="img/l2.jpg" alt="Акнур в солнечный день на улице"></figure>
+      <figure class="polaroid nocap"><img class="shot r45" src="img/l3.jpg" alt="Акнур в парке весной"></figure>
+      <figure class="polaroid nocap"><img class="shot r45" src="img/l4.jpg" alt="Акнур в кофейне"></figure>
+      <figure class="polaroid nocap"><img class="shot r45" src="img/l5.jpg" alt="Акнур за конспектами"></figure>
+    </div>
+  </section>
+
+  <section id="skills-hs">
+    <div class="sec-head"><span class="mark">07</span><h2>Хард и софт скиллы</h2><code class="route">GET /skills</code></div>
+    <div class="cards2">
+
+      <div class="skillcard">
+        <h3>Hard skills</h3>
+        <p class="sub">что я умею делать руками</p>
+        <ul>
+          <li>Backend на Python (FastAPI), Go (Gin) и Java (Spring Boot)</li>
+          <li>REST API: проектирование, документация, интеграции между системами</li>
+          <li>Микросервисы и перевод монолита на сервисы</li>
+          <li>PostgreSQL и MongoDB: схемы, миграции, запросы</li>
+          <li>LLM-часть: LangGraph, LangChain, OpenAI API, RAG, агенты с инструментами</li>
+          <li>Computer Vision: YOLO, дообучение на своём датасете, метрики</li>
+          <li>ML и данные: Scikit-learn, Pandas, feature engineering, бэктестинг</li>
+          <li>DevOps: Docker, Kubernetes, Ansible, Terraform, CI/CD</li>
+          <li>Мониторинг: Prometheus, Grafana, логирование сервисов</li>
+          <li>Git и GitHub, Swagger и Postman, unit-тесты</li>
+        </ul>
+      </div>
+
+      <div class="skillcard soft">
+        <h3>Soft skills</h3>
+        <p class="sub">как со мной работать</p>
+        <ul>
+          <li>Общительная и открытая — быстро вхожу в новую команду</li>
+          <li>Весёлая: с хорошим настроением и работа идёт лучше</li>
+          <li>Учусь очень быстро, и «я этого пока не знаю» меня не пугает — сажусь и разбираюсь</li>
+          <li>Люблю учиться и люблю работать, новые знания — моё топливо</li>
+          <li>С удовольствием делюсь знаниями с командой</li>
+          <li>Быстро анализирую проблему и нахожу решение</li>
+          <li>Очень ответственная: взяла задачу — довела до конца</li>
+          <li>Продуктивная и трудолюбивая</li>
+          <li>Дедлайны соблюдаю всегда</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="teaching">
+    <div class="sec-head"><span class="mark">08</span><h2>Преподаю</h2><code class="route">GET /teaching</code></div>
+    <div class="teach">
+      <div class="teach-stats">
+        <div class="stat"><b>5</b><span>лет<br>преподаю</span></div>
+        <div class="stat"><b>30+</b><span>учеников</span></div>
+      </div>
+      <div class="teach-text">
+        <p>Начинала со школьных предметов: объясняла школьникам то, что не укладывалось в голове на уроке. Последние годы преподаю программирование — от первых строк кода до собственных проектов учеников.</p>
+        <p>Преподавание научило меня главному: если не можешь объяснить просто — значит, сам понял не до конца. Поэтому мне легко писать документацию, вводить нового человека в проект и спокойно проходить код-ревью.</p>
+        <p class="hand">учу уже пятый год — и до сих пор нравится</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band contact-band">
+  <div class="wrap">
+    <section id="contact">
+      <div class="sec-head"><span class="mark">09</span><h2>Напишите мне</h2><code class="route">POST /hello</code><span class="hand">отвечаю быстро</span></div>
+      <p style="font-weight:700;max-width:52ch">Открыта к работе в backend и AI — больше двух лет в разработке. Готова выполнить тестовое задание.</p>
+      <div class="contact">
+        <div class="card">
+          <div class="k">Почта</div>
+          <div class="v" id="mail">ssaknur11@gmail.com</div>
+          <button class="btn" id="copyMail" type="button">скопировать</button>
+        </div>
+        <div class="card">
+          <div class="k">GitHub</div>
+          <div class="v"><a href="https://github.com/aknur111" target="_blank" rel="noopener">github.com/aknur111</a></div>
+          <a class="btn" href="https://github.com/aknur111" target="_blank" rel="noopener">открыть профиль →</a>
+        </div>
+        <div class="card">
+          <div class="k">Telegram</div>
+          <div class="v"><a href="https://t.me/ssaknur" target="_blank" rel="noopener">@ssaknur</a></div>
+          <a class="btn" href="https://t.me/ssaknur" target="_blank" rel="noopener">написать в тг →</a>
+        </div>
+        <div class="card">
+          <div class="k">Город</div>
+          <div class="v">Астана, Казахстан</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer><span style="font-family:var(--font-mono)">$ echo "Акнур Салемкан · backend &amp; ml · Астана"</span><span class="cursor"></span></footer>
+
+<script>
+  (function () {
+    var facts = [
+      "Пятый год преподаю: начинала со школьных предметов, сейчас учу программированию. Через меня прошло больше 30 учеников.",
+      "Объяснить код школьнику сложнее, чем написать его. Поэтому с документацией и код-ревью у меня проблем нет.",
+      "Аттестат НИШ — 5.0 из 5.0. Отличница не по инерции, а по привычке.",
+      "Три языка в проде: Python, Go и Java. И три человеческих: казахский, русский, английский.",
+      "Семь команд с 2024 года — от стартапа до продукта для BI Group.",
+      "Любимая часть ML — не обучение модели, а момент, когда она отвечает по API.",
+      "Самый весёлый баг: модель отлично ловила машины и упорно считала чистыми все белые.",
+      "Golang выучила на курсе, а закрепила на стажировке — Gin и GORM до сих пор любимые."
+    ];
+    var i = 0;
+    var el = document.getElementById('fact');
+    var btn = document.getElementById('moreFact');
+    if (el && btn) {
+      btn.addEventListener('click', function () {
+        i = (i + 1) % facts.length;
+        el.textContent = facts[i];
+      });
+    }
+
+    var copy = document.getElementById('copyMail');
+    var mail = document.getElementById('mail');
+    if (!copy || !mail) return;
+    copy.addEventListener('click', function () {
+      var text = mail.textContent.trim();
+      function done() {
+        copy.textContent = 'скопировано ✓';
+        setTimeout(function () { copy.textContent = 'скопировать'; }, 1700);
+      }
+      function select() {
+        var r = document.createRange();
+        r.selectNodeContents(mail);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        copy.textContent = 'выделено — Cmd+C';
+        setTimeout(function () { copy.textContent = 'скопировать'; }, 2300);
+      }
+      try {
+        navigator.clipboard.writeText(text).then(done, select);
+      } catch (e) {
+        select();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
